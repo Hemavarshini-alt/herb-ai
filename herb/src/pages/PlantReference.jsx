@@ -106,6 +106,7 @@ function PlantReference() {
                 ))}
               </ul>
             </div>
+            
 
             {/* Right: Image */}
             <img 

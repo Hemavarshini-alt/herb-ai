@@ -1,0 +1,205 @@
+/* Reset */
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Background Image */
+body{
+ background-image: url("./assets/herb.png");
+ background-size: cover;
+ background-position: center;
+ background-repeat: no-repeat;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:flex-start; /* top aligned */
+ padding: 40px 20px; /* extra top/bottom spacing */
+}
+
+/* Transparent Card (Login / Register / Upload / Result) */
+.card{
+ background: rgba(128, 128, 112, 0.75);
+ backdrop-filter: blur(6px);
+ padding:40px;
+ width:400px;
+ border-radius:12px;
+ text-align:center;
+ box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Titles */
+h1,h2{
+ color:#12372A;
+ margin-bottom:15px;
+}
+
+/* Inputs */
+input{
+ width:100%;
+ padding:12px;
+ margin:20px 0;
+ border-radius:6px;
+ border:2px solid #ADBC9F;
+ font-size:16px;
+ outline:none;
+ background:rgba(255,255,255,0.8);
+}
+input:focus{
+ border-color:#436850;
+}
+
+/* Buttons */
+button{
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border:none;
+ border-radius:6px;
+ background:#436850;
+ color:rgb(14, 13, 13);
+ font-size:16px;
+ cursor:pointer;
+ transition:0.3s;
+}
+button:hover{
+ background:#738982;
+}
+
+/* Links */
+a{
+ color:#436850;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+p{
+ margin-top:10px;
+ color:#436850;
+}
+
+/* Dashboard Container */
+.dashboard-container{
+ background: rgba(128, 128, 112, 0.75);
+ backdrop-filter: blur(6px);
+ padding:60px 50px;
+ width: 95%;            /* almost full width */
+ max-width: 1400px;     /* very wide on large screens */
+ border-radius:12px;
+ text-align:center;
+ box-shadow:0 10px 35px rgba(0,0,0,0.4);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 30px; /* spacing between buttons/history/etc */
+}
+
+/* Dashboard text */
+.slogan{
+ color:#436850;
+ font-size:18px;
+ margin-bottom:10px;
+}
+
+.welcome{
+ color:#12372A;
+ margin-top:10px;
+ font-size:20px;
+}
+
+.suggestion{
+ color:#436850;
+ margin-bottom:25px;
+ font-size:16px;
+}
+
+/* Dashboard Buttons */
+.dashboard-buttons{
+ display:flex;
+ flex-direction:column;
+ gap:16px;
+ margin-bottom:30px;
+ width: 100%;  /* buttons span full width */
+ max-width: 600px; /* optional */
+}
+
+/* History Section */
+.history-section{
+ background: rgba(255,255,255,0.8);
+ padding:20px;
+ border-radius:10px;
+ width: 100%;
+ max-width: 700px;
+}
+
+.history-section h3{
+ color:#12372A;
+ margin-bottom:12px;
+ font-size:18px;
+}
+
+/* History List */
+.history-section ul{
+ list-style:none;
+ padding:0;
+}
+
+.history-section li{
+ background: rgba(192, 194, 169, 0.8);
+ margin:8px 0;
+ padding:10px;
+ border-radius:6px;
+ color:#12372A;
+ font-size:16px;
+}
+
+/* Upload Page */
+.upload-box{
+ background: rgba(255,255,255,0.8);
+ backdrop-filter: blur(6px);
+ padding:40px;
+ border-radius:12px;
+ text-align:center;
+ width: 100%;
+ max-width: 700px;
+}
+
+/* Image Preview */
+img{
+ max-width:100%;
+ margin-top:15px;
+ border-radius:8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px){
+ .dashboard-container{
+   width: 95%;
+   padding:50px;
+ }
+ .dashboard-buttons, .history-section, .upload-box{
+   max-width: 90%;
+ }
+}
+
+@media (max-width: 768px){
+ .dashboard-container{
+   width: 95%;
+   padding:40px;
+ }
+ .dashboard-buttons, .history-section, .upload-box{
+   max-width: 95%;
+ }
+}
+
+@media (max-width: 480px){
+ .dashboard-container{
+   width: 100%;
+   padding:30px;
+ }
+ .dashboard-buttons, .history-section, .upload-box{
+   max-width: 100%;
+ }
+}

@@ -1,56 +1,81 @@
 import { useNavigate, Link } from "react-router-dom"
 import { useState } from "react"
 
-function Login(){
+const API_BASE = "http://localhost:8000"
 
-const navigate = useNavigate()
+function Login() {
+  const navigate = useNavigate()
+  const [email, setEmail]       = useState("")
+  const [password, setPassword] = useState("")
+  const [error, setError]       = useState(null)
+  const [loading, setLoading]   = useState(false)
 
-const [email,setEmail] = useState("")
-const [password,setPassword] = useState("")
+  const handleLogin = async (e) => {
+    e.preventDefault()
+    setError(null)
+    setLoading(true)
 
-const handleLogin = (e)=>{
-e.preventDefault()
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      })
 
-// later connect MongoDB
-navigate("/dashboard")
-}
+      const data = await res.json()
 
-return(
+      if (!res.ok) {
+        throw new Error(data.detail || "Login failed")
+      }
 
-<div className="page-center">
+      // ── Save token + user info to localStorage ────────────────────────────
+      localStorage.setItem("token", data.token)
+      localStorage.setItem("user",  JSON.stringify(data.user))
 
-<div className="card">
+      navigate("/dashboard")
+    } catch (err) {
+      setError(err.message || "Cannot connect to server")
+    } finally {
+      setLoading(false)
+    }
+  }
 
-<h2>Herb AI Login</h2>
+  return (
+    <div className="page-center">
+      <div className="card">
+        <h2>🌿 Login</h2>
 
-<form onSubmit={handleLogin}>
+        <form onSubmit={handleLogin}>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-<input
-type="email"
-placeholder="Email"
-value={email}
-onChange={(e)=>setEmail(e.target.value)}
-/>
+          {error && (
+            <p style={{ color: "#b91c1c", fontSize: "13px", margin: "6px 0" }}>
+              ❌ {error}
+            </p>
+          )}
 
-<input
-type="password"
-placeholder="Password"
-value={password}
-onChange={(e)=>setPassword(e.target.value)}
-/>
+          <button type="submit" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </form>
 
-<button type="submit">Login</button>
-
-</form>
-
-<p>New user? <Link to="/register">Register</Link></p>
-
-</div>
-
-</div>
-
-)
-
+        <p>New user? <Link to="/register">Register</Link></p>
+      </div>
+    </div>
+  )
 }
 
 export default Login

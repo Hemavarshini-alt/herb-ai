@@ -69,7 +69,7 @@ function Dashboard() {
             Upload a plant image to identify its medicinal benefits instantly.
           </p>
 
-          <div className="history">
+          {/* <div className="history">
             <h3>Upload History</h3>
             {history.length === 0 ? (
               <p>No uploads yet.</p>
@@ -82,7 +82,7 @@ function Dashboard() {
                 ))}
               </ul>
             )}
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

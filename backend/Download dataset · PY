@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""
+Download & organise the Kaggle dataset into backend/dataset/
+
+Prerequisites
+─────────────
+pip install kaggle
+Place ~/.kaggle/kaggle.json with your Kaggle API token.
+  → https://www.kaggle.com/settings  ▸  API  ▸  Create New Token
+
+Usage
+─────
+python download_dataset.py
+"""
+
+import subprocess, zipfile, shutil, os, sys
+from pathlib import Path
+
+DATASET_SLUG = "warcoder/indian-medicinal-plant-image-dataset"
+DEST_DIR     = Path(__file__).parent / "backend" / "dataset"
+
+
+def find_class_root(extract_dir: Path) -> Path | None:
+    """Find the folder that contains sub-folders of images."""
+    for root, dirs, files in os.walk(extract_dir):
+        root_path = Path(root)
+        # A class root has sub-dirs that contain images
+        img_subdirs = [
+            d for d in dirs
+            if any((root_path / d).glob("*.jpg")) or
+               any((root_path / d).glob("*.jpeg")) or
+               any((root_path / d).glob("*.png"))
+        ]
+        if len(img_subdirs) >= 3:
+            return root_path
+    return None
+
+
+def main():
+    print("─" * 50)
+    print(" Indian Medicinal Plant Dataset Downloader")
+    print("─" * 50)
+
+    # 1. Download
+    zip_name = "indian-medicinal-plant-image-dataset.zip"
+    print(f"\n⬇  Downloading {DATASET_SLUG} …")
+    try:
+        subprocess.run(
+            ["kaggle", "datasets", "download", "-d", DATASET_SLUG, "--force"],
+            check=True,
+        )
+    except FileNotFoundError:
+        sys.exit("❌ 'kaggle' not found. Install with: pip install kaggle")
+    except subprocess.CalledProcessError as e:
+        sys.exit(f"❌ Kaggle download failed: {e}")
+
+    # 2. Extract
+    print("\n📦 Extracting …")
+    extract_dir = Path("_raw_extract")
+    if extract_dir.exists():
+        shutil.rmtree(extract_dir)
+    with zipfile.ZipFile(zip_name, "r") as z:
+        z.extractall(extract_dir)
+
+    # 3. Locate the class-folder root
+    class_root = find_class_root(extract_dir)
+    if class_root is None:
+        sys.exit("❌ Could not detect class folders in the zip. Check the dataset structure.")
+
+    print(f"   Source root: {class_root}")
+
+    # 4. Copy to backend/dataset/
+    DEST_DIR.mkdir(parents=True, exist_ok=True)
+    copied = 0
+    for cls_dir in sorted(class_root.iterdir()):
+        if not cls_dir.is_dir():
+            continue
+        dest = DEST_DIR / cls_dir.name
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.copytree(str(cls_dir), str(dest))
+        imgs = len(list(dest.rglob("*.jpg"))) + len(list(dest.rglob("*.jpeg"))) + len(list(dest.rglob("*.png")))
+        print(f"   ✅  {cls_dir.name:<50} {imgs:>4} images")
+        copied += 1
+
+    # 5. Cleanup
+    Path(zip_name).unlink(missing_ok=True)
+    shutil.rmtree(extract_dir, ignore_errors=True)
+
+    print(f"\n🌿 Done!  {copied} plant classes → {DEST_DIR}")
+    print("\nNext steps:")
+    print("  1. cd backend && pip install -r requirements.txt")
+    print("  2. python main.py")
+    print("  3. Open http://localhost:3000/train and click 'Start Training'")
+
+
+if __name__ == "__main__":
+    main()

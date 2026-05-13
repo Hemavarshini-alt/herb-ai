@@ -1,66 +1,91 @@
 import { useNavigate, Link } from "react-router-dom"
 import { useState } from "react"
 
-function Register(){
+const API_BASE = "http://localhost:8000"
 
-const navigate = useNavigate()
+function Register() {
+  const navigate = useNavigate()
+  const [name, setName]         = useState("")
+  const [email, setEmail]       = useState("")
+  const [password, setPassword] = useState("")
+  const [error, setError]       = useState(null)
+  const [loading, setLoading]   = useState(false)
 
-const [name,setName] = useState("")
-const [email,setEmail] = useState("")
-const [password,setPassword] = useState("")
+  const handleRegister = async (e) => {
+    e.preventDefault()
+    setError(null)
+    setLoading(true)
 
-const handleRegister = (e)=>{
-e.preventDefault()
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password }),
+      })
 
-// connect MongoDB later
-alert("Registered Successfully")
+      const data = await res.json()
 
-navigate("/dashboard")
-}
+      if (!res.ok) {
+        throw new Error(data.detail || "Registration failed")
+      }
 
-return(
+      // ── Save token + user info ────────────────────────────────────────────
+      localStorage.setItem("token", data.token)
+      localStorage.setItem("user",  JSON.stringify(data.user))
 
-<div className="page-center">
+      alert("✅ Registered Successfully!")
+      navigate("/dashboard")
+    } catch (err) {
+      setError(err.message || "Cannot connect to server")
+    } finally {
+      setLoading(false)
+    }
+  }
 
-<div className="card">
+  return (
+    <div className="page-center">
+      <div className="card">
+        <h2>🌿 Register</h2>
 
-<h2>Register</h2>
+        <form onSubmit={handleRegister}>
+          <input
+            type="text"
+            placeholder="Full Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password (min 6 characters)"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            minLength={6}
+            required
+          />
 
-<form onSubmit={handleRegister}>
+          {error && (
+            <p style={{ color: "#b91c1c", fontSize: "13px", margin: "6px 0" }}>
+              ❌ {error}
+            </p>
+          )}
 
-<input
-type="text"
-placeholder="Name"
-value={name}
-onChange={(e)=>setName(e.target.value)}
-/>
+          <button type="submit" disabled={loading}>
+            {loading ? "Registering..." : "Register"}
+          </button>
+        </form>
 
-<input
-type="email"
-placeholder="Email"
-value={email}
-onChange={(e)=>setEmail(e.target.value)}
-/>
-
-<input
-type="password"
-placeholder="Password"
-value={password}
-onChange={(e)=>setPassword(e.target.value)}
-/>
-
-<button type="submit">Register</button>
-
-</form>
-
-<p>Already have account? <Link to="/">Login</Link></p>
-
-</div>
-
-</div>
-
-)
-
+        <p>Already have account? <Link to="/">Login</Link></p>
+      </div>
+    </div>
+  )
 }
 
 export default Register

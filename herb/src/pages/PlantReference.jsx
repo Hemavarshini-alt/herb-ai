@@ -10,7 +10,7 @@ import hibiscusImg from "../assets/hibiscus.png"; // Added Hibiscus
 function PlantReference() {
   const plants = [
     { 
-      name: "Tulsi", 
+      name: "Tulsi🌿", 
       img: tulsiImg, 
       benefits: [
         "Relieves cough and cold",
@@ -20,7 +20,7 @@ function PlantReference() {
       ]
     },
     { 
-      name: "Neem", 
+      name: "Neem🌿", 
       img: neemImg, 
       benefits: [
         "Antibacterial properties",
@@ -30,7 +30,7 @@ function PlantReference() {
       ]
     },
     { 
-      name: "Aloe Vera", 
+      name: "Aloe Vera🌿", 
       img: aloeVeraImg, 
       benefits: [
         "Treats skin burns and wounds",
@@ -40,7 +40,7 @@ function PlantReference() {
       ]
     },
     { 
-      name: "Mint", 
+      name: "Mint🌿", 
       img: mintImg, 
       benefits: [
         "Improves digestion",
@@ -50,7 +50,7 @@ function PlantReference() {
       ]
     },
     { 
-      name: "Turmeric", 
+      name: "Turmeric🌿", 
       img: turmericImg, 
       benefits: [
         "Anti-inflammatory",
@@ -60,7 +60,7 @@ function PlantReference() {
       ]
     },
     {
-      name: "Hibiscus",
+      name: "Hibiscus🌿",
       img: hibiscusImg,
       benefits: [
         "Boosts hair growth",
@@ -73,7 +73,7 @@ function PlantReference() {
 
   return (
     <div className="plant-page-center">
-      <h2>Medicinal Plant Reference</h2>
+      <h2>Medicinal Plant Reference🌿</h2>
       <div 
         className="plant-grid" 
         style={{ 

@@ -18,7 +18,9 @@ import numpy as np
 from PIL import Image
 
 # ─── MongoDB Connection ───────────────────────────────────────────────────────
-MONGO_URI = "mongodb://localhost:27017"   # ← change to your MongoDB URI if using Atlas
+# MONGO_URI = "mongodb+srv://Hemavarshini:Hemavarshini@cluster0.m86owho.mongodb.net/herbai?appName=Cluster0"#mongoose   # ← change to your MongoDB URI if using Atlas
+
+MONGO_URI = "mongodb+srv://Hemavarshini:Hemavarshini@cluster0.m86owho.mongodb.net/herbai?appName=Cluster0"
 DB_NAME   = "herbai"
 
 mongo_client = MongoClient(MONGO_URI)
